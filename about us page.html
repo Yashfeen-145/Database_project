@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Yashfeen Gulzar, Graphic Designer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* VARIABLES (Consistent with Home Page) */
+    :root {
+        --color-primary: #f9a825; /* Gold/Orange */
+        --color-secondary: #002b36; /* Dark Blue/Navy */
+        --color-tertiary: #073642; /* Slightly Lighter Dark Blue */
+        --color-light: #fff;
+        --color-dark: #222;
+        --shadow-subtle: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    
+    /* Dark Mode specific styles (Default) */
+    body {
+        background-color: var(--color-secondary);
+        color: var(--color-light);
+        transition: background-color 0.6s, color 0.6s;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Light Mode */
+    body.light-mode {
+        background-color: var(--color-primary);
+        color: var(--color-dark);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--color-secondary);
+      padding: 15px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--color-primary);
+      cursor: pointer;
+      transition: color 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .logo:hover {
+      color: var(--color-light);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 30px;
+    }
+
+    nav ul li a {
+      color: var(--color-light);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+      padding-bottom: 3px;
+    }
+
+    nav ul li a:hover, nav ul li a.active {
+      color: var(--color-primary);
+    }
+    
+    /* Navigation Active/Hover Underline Effect */
+    nav ul li a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        display: block;
+        margin-top: 5px;
+        right: 0;
+        background: var(--color-primary);
+        transition: width 0.3s ease;
+    }
+
+    nav ul li a.active::after {
+        width: 100%;
+        left: 0;
+        background: var(--color-primary);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+      padding: 8px 15px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--color-primary);
+      color: var(--color-secondary);
+    }
+
+    /* About Section */
+    .about {
+      background-color: var(--color-secondary);
+      margin: 50px;
+      border-radius: 15px; /* Consistent with Home */
+      padding: 60px 80px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Deeper shadow */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+    
+    .about:hover {
+        transform: translateY(0) scale(1.005); /* Subtle lift on hover */
+    }
+
+    .about.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about-text {
+      width: 55%;
+    }
+
+    .about-text h2 {
+      font-size: 44px; /* Slightly larger */
+      margin-bottom: 20px;
+      color: var(--color-primary);
+      border-right: 3px solid var(--color-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 3s steps(20) forwards;
+      padding-right: 5px;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 220px; }
+    }
+
+    .about-text p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 25px;
+      font-weight: 300;
+    }
+
+    .about-btn {
+      background-color: var(--color-primary);
+      color: var(--color-secondary);
+      border: none;
+      padding: 12px 30px; /* Wider button */
+      border-radius: 50px; /* Pill shape */
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(249,168,37,0.4);
+      text-transform: uppercase;
+    }
+
+    .about-btn:hover {
+      background-color: #e68900;
+      box-shadow: 0 0 20px rgba(249,168,37,0.8);
+      transform: scale(1.05);
+    }
+
+    .about-image {
+      width: 40%;
+      text-align: center;
+      animation: fadeInRight 1.5s ease forwards;
+    }
+
+    .about-image img {
+      width: 100%;
+      max-width: 350px; /* Slightly larger image */
+      border-radius: 50%; /* Circular image */
+      object-fit: cover;
+      border: 8px solid var(--color-primary); /* Primary color border */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    /* Skills Section */
+    .skills {
+      background-color: var(--color-secondary);
+      margin: 50px;
+      border-radius: 15px;
+      padding: 50px 80px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+
+    .skills.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skills h3 {
+      color: var(--color-primary);
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 36px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .skill {
+      margin-bottom: 25px; /* More spacing */
+      background: var(--color-tertiary);
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-subtle);
+      transition: transform 0.3s;
+    }
+    
+    .skill:hover {
+        transform: scale(1.01);
+    }
+
+    .skill span {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--color-light);
+    }
+    
+    .skill span i {
+        color: var(--color-primary);
+        margin-right: 10px;
+        font-size: 20px;
+    }
+
+    .progress-bar {
+      height: 12px; /* Slightly thicker bar */
+      background-color: var(--color-tertiary); /* Used tertiary for background */
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--color-primary);
+    }
+
+    .progress {
+      height: 100%;
+      background-color: var(--color-primary);
+      width: 0;
+      transition: width 1.5s ease-in-out;
+    }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (max-width: 992px) {
+        .about-text h2 {
+            font-size: 38px;
+        }
+        .about-text {
+            width: 100%;
+            text-align: center;
+        }
+        .about-image {
+            width: 100%;
+            margin-top: 30px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px 20px;
+      }
+      nav {
+        display: none; /* Hide navigation on small screens for simplicity */
+      }
+      .about, .skills {
+        margin: 20px;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      .about-image img {
+          max-width: 250px;
+      }
+      .about-text h2 {
+          font-size: 34px;
+          animation: none; /* Disable typing animation on mobile for speed */
+          width: 100%;
+          border-right: none;
+      }
+    }
+  </style>
+</head>
+<body class="dark-mode">
+  <header>
+    <div class="logo">Yashfeen <span style="color:var(--color-light)">Design</span></div>
+    <nav>
+      <ul>
+        <li><a href="web page.html">Home</a></li>
+        <li><a href="about us page.html" class="active">About</a></li>
+        <li><a href="contact page.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeBtn">☀️ Light Mode</button>
+  </header>
+
+  <section class="about" id="about">
+    <div class="about-text">
+      <h2><i class="fas fa-user-circle"></i> About ME</h2>
+      <p>
+        I'm **Yashfeen Gulzar**, a **passionate graphic designer** with a focus on creating unique and memorable visual solutions. I thrive on the challenge of transforming abstract ideas into meaningful, tangible designs that resonate with audiences.
+      </p>
+      <p>
+        My expertise lies in **branding, logo design, and digital illustration**. My goal is to equip businesses and individuals with a powerful visual story. From initial concept to final execution, I prioritize clarity, aesthetics, and strategic impact. Let's build something exceptional together!
+      </p>
+      <button class="about-btn" id="learnMore"><i class="fas fa-handshake"></i> Let's Connect</button>
+    </div>
+    <div class="about-image">
+      <img src="images.jpeg" alt="Yashfeen Gulzar - Graphic Designer">
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <h3>My Creative Toolkit & Skills</h3>
+    <div class="skill">
+      <span><i class="fas fa-pen-nib"></i> Canva</span>
+      <div class="progress-bar"><div class="progress" data-width="90%"></div></div>
+    </div>
+    <div class="skill">
+      <span><i class="fas fa-video"></i> Video Editing</span>
+      <div class="progress-bar"><div class="progress" data-width="85%"></div></div>
+    </div>
+    <div class="skill">
+      <span><i class="fas fa-crop"></i> Adobe Photoshop</span>
+      <div class="progress-bar"><div class="progress" data-width="80%"></div></div>
+    </div>
+    <div class="skill">
+      <span><i class="fas fa-bezier-curve"></i> Adobe Illustrator</span>
+      <div class="progress-bar"><div class="progress" data-width="75%"></div></div>
+    </div>
+  </section>
+  <script>
+    // Theme Toggle
+    const themeBtn = document.getElementById("themeBtn");
+    const body = document.body;
+    let dark = true; // Default to dark mode
+
+    themeBtn.addEventListener("click", () => {
+      dark = !dark;
+      body.classList.toggle("light-mode");
+
+      if (dark) {
+        themeBtn.textContent = "☀️ Light Mode";
+      } else {
+        themeBtn.textContent = "🌙 Dark Mode";
+      }
+    });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.about, .skills').forEach(section => observer.observe(section));
+
+    // Animate skill bars when visible
+    const skillBars = document.querySelectorAll('.progress');
+    const skillObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+          const progress = entry.target;
+          const width = progress.getAttribute('data-width');
+          progress.style.width = width;
+          progress.classList.add('animated'); // Prevent re-animation on scroll up/down
+        }
+      });
+    }, { threshold: 0.3 });
+
+    skillBars.forEach(bar => skillObserver.observe(bar));
+
+    // Learn More button
+    document.getElementById('learnMore').addEventListener('click', () => {
+      alert("Ready to start your project? Use the Contact link to send me a message! 🚀");
+    });
+  </script>
+</body>
+</html>

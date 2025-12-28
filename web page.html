@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yashfeen's Graphic Designer Portfolio</title>
+  
+  <style>
+    /* VARIABLES (Good practice for theming) */
+    :root {
+        --color-primary: #f9a825; /* Gold/Orange */
+        --color-secondary: #002b36; /* Dark Blue/Navy */
+        --color-tertiary: #073642; /* Slightly Lighter Dark Blue */
+        --color-light: #fff;
+        --color-dark: #222;
+        --shadow-subtle: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    
+    /* Light Mode */
+    body {
+        background-color: var(--color-primary); /* Default light background */
+        color: var(--color-dark); /* Default dark text */
+        transition: background-color 0.5s, color 0.5s;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* Dark Mode specific styles */
+    body.dark-mode {
+        background-color: var(--color-secondary);
+        color: var(--color-light);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      /* Font is now set on body for global use */
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--color-secondary);
+      padding: 15px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5); /* Added subtle shadow */
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800; /* Bolder logo */
+      color: var(--color-primary);
+      cursor: pointer;
+      transition: color 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .logo:hover {
+      color: var(--color-light);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 30px;
+    }
+
+    nav ul li a {
+      color: var(--color-light);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative; /* For underline effect */
+      transition: 0.3s;
+      padding-bottom: 3px;
+    }
+
+    nav ul li a:hover, nav ul li a.active {
+      color: var(--color-primary);
+    }
+    
+    /* Navigation Active/Hover Underline Effect */
+    nav ul li a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        display: block;
+        margin-top: 5px;
+        right: 0;
+        background: var(--color-primary);
+        transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover::after {
+        width: 100%;
+        left: 0;
+        background: var(--color-primary);
+    }
+
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--color-secondary);
+      margin: 50px;
+      border-radius: 15px; /* Slightly more rounded */
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* Deeper shadow */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero:hover {
+      transform: translateY(-5px); /* Lift effect on hover */
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    }
+
+    .hero-content {
+      padding: 80px;
+      width: 50%;
+      animation: fadeInLeft 1s ease forwards;
+    }
+
+    .hero-content p {
+      font-size: 20px;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .hero-content h1 {
+      font-size: 60px; /* Bigger font */
+      line-height: 1.1;
+      color: var(--color-light);
+      margin-bottom: 25px;
+    }
+
+    .hero-content h1 strong { /* Added strong tag for visual emphasis on 'Yashfeen' */
+        color: var(--color-primary);
+    }
+
+    .hero-content span {
+      color: var(--color-primary); /* Changed dynamic text to use primary color */
+      font-weight: 700; /* Bolder dynamic text */
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: block; /* Ensures it's on a new line for better visual flow */
+      margin-top: 10px;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 15px; /* Space between buttons */
+        margin-top: 20px;
+    }
+
+    .hero-actions button {
+      background-color: var(--color-primary);
+      border: none;
+      padding: 12px 25px;
+      border-radius: 50px; /* Pill-shaped button */
+      font-weight: 600;
+      color: var(--color-secondary);
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-actions button:hover {
+      background-color: #e68900;
+      transform: scale(1.05);
+      box-shadow: var(--shadow-subtle);
+    }
+    
+    .hero-actions .download-btn {
+        background: var(--color-secondary);
+        color: var(--color-primary);
+        border: 2px solid var(--color-primary);
+        padding: 10px 25px;
+    }
+
+    .hero-actions .download-btn:hover {
+        background-color: var(--color-primary);
+        color: var(--color-secondary);
+    }
+
+
+    .hero-image {
+      width: 50%;
+      background-color: var(--color-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px;
+      animation: fadeInRight 1s ease forwards;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      border-radius: 50%; /* Circular image */
+      object-fit: cover;
+      border: 8px solid var(--color-secondary); /* Border for emphasis */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      background: none;
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+      padding: 8px 15px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--color-primary);
+      color: var(--color-secondary);
+    }
+
+    /* Section Styling (General) */
+    .section-title {
+        color: var(--color-primary);
+        font-size: 32px;
+        margin-bottom: 20px;
+        text-align: center;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    /* Portfolio Section */
+    .portfolio {
+      background-color: var(--color-secondary);
+      margin: 50px;
+      border-radius: 15px;
+      padding: 50px;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 1s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .portfolio.show {
+      opacity: 1;
+      max-height: 1200px; /* Increased max-height for potential growth */
+      margin-top: 50px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Wider minimum for better desktop view */
+      gap: 30px; /* More space */
+    }
+
+    .project-card {
+      background-color: var(--color-tertiary);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-subtle);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px); /* Deeper lift on hover */
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 200px; /* Fixed height for consistent look */
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      transition: transform 0.5s ease;
+    }
+    
+    .project-card:hover img {
+        transform: scale(1.05); /* Zoom effect on image hover */
+    }
+
+    .project-card h3 {
+      color: var(--color-primary);
+      margin-bottom: 5px;
+      font-size: 20px;
+    }
+    
+    .project-card p {
+        color: var(--color-light);
+    }
+
+    /* Registration Form Section */
+    .registration {
+      background-color: var(--color-secondary);
+      margin: 50px;
+      border-radius: 15px;
+      padding: 50px 40px; /* Increased padding */
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .registration input, .registration select, .registration button {
+      width: 80%;
+      max-width: 450px; /* Slightly wider form */
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .registration input, .registration select {
+      background-color: var(--color-tertiary);
+      color: var(--color-light);
+      border: 1px solid transparent;
+    }
+
+    .registration input::placeholder, .registration select option {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .registration input:focus, .registration select:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 10px rgba(249, 168, 37, 0.5);
+    }
+
+    .registration button {
+      background-color: var(--color-primary);
+      color: var(--color-secondary);
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .registration button:hover {
+      background-color: #e68900;
+      transform: scale(1.02);
+    }
+
+    .message {
+      margin-top: 15px;
+      color: var(--color-primary);
+      font-weight: bold;
+      font-size: 18px;
+    }
+    
+    /* Services Section (Moved Inline Styles Here) */
+    .services {
+        background-color: var(--color-secondary);
+        margin: 50px;
+        border-radius: 15px;
+        padding: 50px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+    
+    .service-card {
+        background: var(--color-tertiary);
+        padding: 30px; /* Increased padding */
+        border-radius: 10px;
+        box-shadow: var(--shadow-subtle);
+        transition: transform 0.3s ease, background-color 0.3s ease;
+        border-left: 5px solid var(--color-primary); /* Visual emphasis */
+    }
+
+    .service-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        background-color: #0c4251; /* Slight color shift on hover */
+    }
+
+    .service-card h3 {
+        color: var(--color-primary);
+        margin-bottom: 10px;
+        font-size: 22px;
+    }
+    
+    .service-card p {
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 300;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--color-secondary);
+      color: var(--color-primary);
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: 50px;
+      border-top: 3px solid var(--color-primary);
+    }
+
+    footer p {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    footer a {
+      color: var(--color-primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+    
+    .social-links {
+        margin-top: 15px;
+    }
+    
+    .social-links a {
+        color: var(--color-light);
+        font-size: 24px;
+        margin: 0 10px;
+        transition: color 0.3s, transform 0.3s;
+    }
+    
+    .social-links a:hover {
+        color: var(--color-primary);
+        transform: scale(1.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .hero-content {
+            padding: 50px 40px;
+        }
+        .hero-content h1 {
+            font-size: 48px;
+        }
+        .hero-image {
+            padding: 30px;
+        }
+        .hero-image img {
+            max-width: 300px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        header {
+            padding: 15px 20px;
+        }
+        nav {
+            display: none; /* Hide navigation on small screens for simplicity, or use a burger menu */
+        }
+        .hero {
+            flex-direction: column;
+            text-align: center;
+            margin: 20px;
+        }
+
+        .hero-content, .hero-image {
+            width: 100%;
+            padding: 40px 20px;
+        }
+        
+        .hero-image {
+            order: -1; /* Move image above content on mobile */
+        }
+        
+        .hero-image img {
+            max-width: 250px;
+        }
+        
+        .hero-content h1 {
+            font-size: 38px;
+        }
+        
+        .registration input, .registration select, .registration button {
+            width: 100%;
+        }
+
+        .portfolio, .registration, .services {
+            margin: 20px;
+            padding: 30px 20px;
+        }
+        
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .hero-actions {
+            justify-content: center;
+        }
+    }
+
+    /* Animations (Kept original, but ensure use of proper CSS variables if applicable) */
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+  </style>
+</head>
+<body class="dark-mode"> <header>
+    <div class="logo">Yashfeen <span style="color:var(--color-light)">Designer</span></div>
+    <nav>
+      <ul>
+        <li><a href="web page.html" class="active">Home</a></li>
+        <li><a href="about us page.html">About</a></li>
+        <li><a href="contact page.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeBtn">☀️ Light Mode</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p>Hello! I'm</p>
+      <h1 id="dynamicText">Yashfeen<br> <span>Graphic Designer</span></h1>
+      <div class="hero-actions">
+        <button id="viewMoreBtn">View Portfolio</button>
+        <a href="Yashfeen_Gulzar_CV.pdf" download="Yashfeen_Gulzar_CV.pdf" class="action-btn download-btn">
+    <i class="fas fa-download"></i> Download CV
+</a>
+        </button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="photo1.jpg" alt="Professional Graphic Designer">
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolioSection">
+    <h2 class="section-title">My Recent Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <img src="UGO solutions.png" alt="Logo Design">
+        <h3>Logo Design: UGO Solutions</h3>
+        <p>Creative and modern logo and brand identity for a tech startup, focusing on minimalist aesthetics.</p>
+      </div>
+      <div class="project-card">
+        <img src="food catering.png" alt="Poster Design">
+        <h3>Event Poster: Food Catering</h3>
+        <p>Vibrant event poster design combining high-quality food imagery with modern typography for maximum impact.</p>
+      </div>
+      <div class="project-card">
+        <img src="Bus Tracking (3).png" alt="Transport">
+        <h3>UI/UX: Bus Tracking App</h3>
+        <p>Complete visual identity package, wireframes, and high-fidelity mockups for a new transport tracking application.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services">
+    <h2 class="section-title">My Creative Services</h2>
+
+    <div class="services-grid">
+        <div class="service-card">
+            <h3><i class="fas fa-palette"></i> Graphic Designing</h3>
+            <p>I create compelling visuals: logos, posters, business cards, and brochures with modern and timeless styles that build brand recognition.</p>
+        </div>
+
+        <div class="service-card">
+            <h3><i class="fas fa-share-alt"></i> Social Media Designing</h3>
+            <p>From engaging Instagram posts and ads to professional reel covers and stories, I deliver complete social media branding kits designed for growth.</p>
+        </div>
+
+        <div class="service-card">
+            <h3><i class="fas fa-laptop-code"></i> UI/UX Design</h3>
+            <p>I specialize in creating clean, user-friendly, and responsive web & mobile layouts. Using Figma, I handle everything from prototyping to final design.</p>
+        </div>
+    </div>
+  </section>
+
+  <section class="registration">
+    <h2 class="section-title">📝 Collaborate With Me</h2>
+    <form id="skillForm">
+      <input type="text" id="name" placeholder="Enter your full name" required onfocus="highlightInput(this)" onblur="unhighlightInput(this)">
+      <select id="skill" onchange="showSkill()">
+        <option value="">Select your area of interest</option>
+        <option value="Logo & Branding Project">Logo & Branding Project</option>
+        <option value="Social Media Content Design">Social Media Content Design</option>
+        <option value="Motion Graphics & Animation">Motion Graphics & Animation</option>
+        <option value="UI/UX Design">UI/UX Design</option>
+        <option value="Print & Layout Design">Print & Layout Design</option>
+      </select>
+      <button type="submit"><i class="fas fa-paper-plane"></i> Send Inquiry</button>
+      <p id="selectedSkill" class="message"></p>
+      <p id="thankMsg" class="message"></p>
+    </form>
+  </section>
+
+
+  <footer>
+    <p>© 2025 Yashfeen Gulzar | Graphic Design Portfolio</p>
+    <div class="social-links">
+        <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-dribbble"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="far fa-envelope"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic Text Animation
+    const textEl = document.querySelector("#dynamicText span"); // Target the span inside h1
+    const roles = ["Creative Artist", "Brand Strategist", "UI/UX Designer"];
+    let index = 0;
+
+    // Initial text set in HTML is "Graphic Designer", so start with the first role in the array.
+    setInterval(() => {
+      index = (index + 1) % roles.length;
+      textEl.textContent = roles[index];
+    }, 3000);
+
+    // Theme Toggle
+    const themeBtn = document.getElementById("themeBtn");
+    const body = document.body;
+    let dark = true; // Set to true because we default to dark-mode class
+
+    themeBtn.addEventListener("click", () => {
+      dark = !dark;
+      body.classList.toggle("dark-mode");
+      body.style.backgroundColor = ''; // Reset inline styles to rely on class
+
+      if (dark) {
+        themeBtn.textContent = "☀️ Light Mode";
+      } else {
+        themeBtn.textContent = "🌙 Dark Mode";
+        // NOTE: In a true light mode, you would need to adjust
+        // element background colors too, but for this demo,
+        // the default light background of body will be used.
+      }
+    });
+    
+    // Set initial text for the button based on the default class
+    themeBtn.textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+
+    // View More Button
+    const viewMoreBtn = document.getElementById("viewMoreBtn");
+    const portfolioSection = document.getElementById("portfolioSection");
+
+    viewMoreBtn.addEventListener("click", () => {
+      portfolioSection.classList.toggle("show");
+      viewMoreBtn.textContent = 
+        portfolioSection.classList.contains("show") 
+        ? "Hide Portfolio" 
+        : "View Portfolio";
+      // Only scroll into view if showing the section
+      if (portfolioSection.classList.contains("show")) {
+          portfolioSection.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+    
+    // Set initial text for the button
+    viewMoreBtn.textContent = portfolioSection.classList.contains("show") 
+        ? "Hide Portfolio" 
+        : "View Portfolio";
+
+    // NEW DB-CONNECTING CODE for web page.html (Collaborate Form)
+
+const form = document.getElementById("skillForm");
+const thankMsg = document.getElementById("thankMsg");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = document.getElementById("name").value;
+  const skill = document.getElementById("skill").value;
+  
+  // This is the address of the API route you created in server.js
+  const API_ENDPOINT = 'http://localhost:5000/api/collaborate'; 
+
+  if (!name || !skill) {
+    thankMsg.innerText = "Please fill out your name and select an area of interest!";
+    thankMsg.style.color = 'red';
+    return;
+  }
+  
+  thankMsg.innerText = "Sending inquiry to server...";
+  thankMsg.style.color = 'var(--color-primary)';
+
+  try {
+    const response = await fetch(API_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ name, skill }), // Sends data as JSON
+    });
+
+    const result = await response.json();
+
+    if (response.ok) {
+      thankMsg.innerText = `Thank you, ${name}! Your collaboration request has been sent.`;
+      form.reset();
+      document.getElementById("selectedSkill").innerText = "";
+    } else {
+      // Display error from the server (e.g., validation failed)
+      thankMsg.innerText = `Error: ${result.message || 'Could not submit request.'}`;
+      thankMsg.style.color = 'red';
+    }
+  } catch (error) {
+    // Display network error (e.g., server is not running)
+    console.error('Submission error:', error);
+    thankMsg.innerText = "An internal network error occurred.";
+    thankMsg.style.color = 'red';
+  }
+});
+    function showSkill() {
+      const skill = document.getElementById("skill").value;
+      document.getElementById("selectedSkill").innerText = 
+        skill ? `Focusing on: ${skill}` : "";
+    }
+
+    function highlightInput(input) {
+        input.style.backgroundColor = "var(--color-primary)";
+        input.style.color = "var(--color-secondary)";
+        input.style.transform = "scale(1.01)";
+    }
+
+    function unhighlightInput(input) {
+        input.style.backgroundColor = "var(--color-tertiary)";
+        input.style.color = "var(--color-light)";
+        input.style.transform = "scale(1)";
+    }
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Yashfeen Gulzar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+:root {
+    --color-primary: #f9a825;
+    --color-secondary: #002b36;
+    --color-tertiary: #073642;
+    --color-light: #fff;
+    --color-dark: #222;
+    --shadow-subtle: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-secondary);
+    color: var(--color-light);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* HEADER FIXED */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-secondary);
+    padding: 15px 50px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--color-primary);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--color-light);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    color: var(--color-light);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 3px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: var(--color-primary);
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    bottom: -4px;
+    left: 0;
+    transition: 0.3s;
+}
+
+nav ul li a.active::after {
+    width: 100%;
+}
+
+/* CONTACT SECTION */
+.contact-container {
+    background-color: var(--color-secondary);
+    margin: 50px;
+    border-radius: 15px;
+    padding: 60px 80px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.contact h2 {
+    width: 100%;
+    text-align: center;
+    font-size: 44px;
+    margin-bottom: 40px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.contact-info, .contact-form {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-info h3 {
+    font-size: 28px;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+.info-item i {
+    color: var(--color-primary);
+    font-size: 24px;
+    margin-right: 15px;
+}
+
+.info-item a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.info-item a:hover {
+    color: var(--color-primary);
+}
+
+/* FORM */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+input, textarea {
+    padding: 14px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    border: 1px solid var(--color-tertiary);
+    background-color: var(--color-tertiary);
+    color: var(--color-light);
+    font-size: 16px;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 10px rgba(249,168,37,0.5);
+}
+
+textarea {
+    min-height: 150px;
+}
+
+button {
+    background: var(--color-primary);
+    color: var(--color-secondary);
+    padding: 14px 25px;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+    width: auto;
+    min-width: 220px;
+}
+
+button:hover {
+    background: #e68900;
+    transform: translateY(-2px);
+}
+
+#form-message {
+    margin-top: 10px;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px){
+    header {
+        padding: 15px 20px;
+    }
+    nav { display: none; }
+    .contact-container {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    .contact h2 {
+        font-size: 32px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Yashfeen <span>Design</span></div>
+    <nav>
+        <ul>
+            <li><a href="web page.html">Home</a></li>
+            <li><a href="about us page.html">About</a></li>
+            <li><a href="contact page.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="contact">
+    <div class="contact-container">
+
+        <h2><i class="fas fa-paper-plane"></i> Let's Start Your Project</h2>
+
+        <div class="contact-info">
+            <h3>Get In Touch</h3>
+
+            <p style="opacity:0.8; margin-bottom:25px;">
+                I'm accepting new graphic design projects. Send me details and I'll reply within 24 hours.
+            </p>
+
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                Chiniot, Punjab, Pakistan
+            </div>
+
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:yyashfeengulzar@gmail.com">yashfeengulzar@gmail.com</a>
+            </div>
+
+            <div class="info-item">
+                <i class="fab fa-whatsapp"></i>
+                <a href="tel:0343 4442123">0343 4442123</a>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <form id="contactForm">
+
+                <label><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+
+                <label><i class="fas fa-at"></i> Email</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label><i class="fas fa-tag"></i> Subject</label>
+                <input type="text" id="subject" placeholder="e.g. Logo, Social Media Ads" required>
+
+                <label><i class="fas fa-comment"></i> Project Details</label>
+                <textarea id="message" placeholder="Describe your project..." required></textarea>
+
+                <button type="submit"><i class="fas fa-envelope"></i> Send Message</button>
+
+                <p id="form-message"></p>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<script>
+// =========================================================================
+// NEW DB-CONNECTING CODE FOR CONTACT FORM
+// This replaces your old form submission function
+// =========================================================================
+document.getElementById("contactForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let subject = document.getElementById("subject").value;
+    let message = document.getElementById("message").value; 
+    
+    let display = document.getElementById("form-message");
+    // API endpoint must match the one defined in your server.js
+    const API_ENDPOINT = 'http://localhost:5000/api/contact'; 
+
+    if(!name || !email || !subject || !message){
+        display.innerHTML = "⚠ Please fill all fields.";
+        display.style.color = "#ff4d4d"; // Red color
+        return;
+    }
+
+    display.innerHTML = "Sending message to server...";
+    display.style.color = 'var(--color-primary)'; 
+
+    try {
+        const response = await fetch(API_ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            // Package all form data as JSON to send to Node.js server
+            body: JSON.stringify({ name, email, subject, message }), 
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            display.innerHTML = `Thank you <b>${name}</b>! Your message has been sent.`;
+            this.reset();
+        } else {
+            // Display error from the server (e.g., validation failed)
+            display.innerHTML = `Error: ${result.message || 'Could not send message.'}`;
+            display.style.color = 'red';
+        }
+    } catch (error) {
+        // Display network error (e.g., server is not running)
+        console.error('Submission error:', error);
+        display.innerHTML = "An internal network error occurred. Is the Node.js server running?";
+        display.style.color = 'red';
+    }
+});
+</script>
+
+</body>
+</html>
